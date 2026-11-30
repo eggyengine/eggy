@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">Map player controls | Eggy</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://eggyengine.github.io/eggy/input/map-input"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Map player controls | Eggy"><meta data-rh="true" name="description" content="Name actions, bind them in input maps, and ship overrides in controls.zon."><meta data-rh="true" property="og:description" content="Name actions, bind them in input maps, and ship overrides in controls.zon."><link data-rh="true" rel="icon" href="/eggy/img/icon.svg"><link data-rh="true" rel="canonical" href="https://eggyengine.github.io/eggy/input/map-input"><link data-rh="true" rel="alternate" href="https://eggyengine.github.io/eggy/input/map-input" hreflang="en"><link data-rh="true" rel="alternate" href="https://eggyengine.github.io/eggy/input/map-input" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Input and time","item":"https://eggyengine.github.io/eggy/input"},{"@type":"ListItem","position":2,"name":"Map player controls","item":"https://eggyengine.github.io/eggy/input/map-input"}]}</script><link rel="stylesheet" href="/eggy/assets/css/styles.be64f67d.css">
-<script src="/eggy/assets/js/runtime~main.fd2ff430.js" defer="defer"></script>
-<script src="/eggy/assets/js/main.77ab3247.js" defer="defer"></script>
+<script src="/eggy/assets/js/runtime~main.3fbe91ea.js" defer="defer"></script>
+<script src="/eggy/assets/js/main.6cae1d93.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -23,11 +23,12 @@ open the project in the editor. To work without the editor, use the
 <p>In Assets, choose New &gt; Input &gt; Input Map (or right-click a folder and choose the same
 submenu). Rename the new file to something like <code>player.inmap.zon</code>. Double-click it
 to open the Input Map editor.</p>
-<p>Add named controls, choose button, axis, or vector, then add their input
-bindings. Keys and controller buttons can be captured; scales, dead zones, normalized
-movement, and hold/tap/chord triggers each have their own controls.
-Apply each binding or trigger edit, then press Save file. Set map priority, startup
-activation, and consumption here too if the map needs them.</p>
+<p>The map&#x27;s controls are listed down the left. Add control makes one; pick it to
+name it, choose button, axis, or vector, and add bindings from the buttons under
+its bindings. Click a key to capture the next key you press (Escape cancels);
+scales, dead zones, normalized movement, and hold, tap, or chord triggers sit
+beside each binding. The map&#x27;s own entry at the top of the list sets its startup
+state, priority, and whether it consumes inputs it shares with other maps.</p>
 <p>Use separate <code>.inmap.zon</code> files for contexts such as player movement and menus.
 Each file owns its defaults. Editing one does not modify the running game; saved
 defaults load on the next Play or game reload.</p>
@@ -35,9 +36,9 @@ defaults load on the next Play or game reload.</p>
 <code>jump</code> button and a <code>move</code> vector. Bind <code>jump</code> to Space and the controller&#x27;s south
 button, and <code>move</code> to WASD and the left stick. Create
 <code>resources/input/menu.inmap.zon</code> with <code>accept</code> and <code>back</code> buttons too.</p>
-<p>Saved changes support Undo/Redo. Closing an unsaved map asks whether to save or
-discard it. Revert reads the file again, and Save refuses to overwrite changes
-made outside the editor.</p>
+<p>Each change saves to the file as you make it, and Ctrl+Z and Ctrl+Shift+Z undo
+and redo it, from this window or the main one. If the file changed outside the
+editor, the change is not saved and the file is read again.</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="use-asset-maps-in-a-game-or-plugin">2. Register the map and read its controls<a href="#use-asset-maps-in-a-game-or-plugin" class="hash-link" aria-label="Direct link to 2. Register the map and read its controls" title="Direct link to 2. Register the map and read its controls" translate="no">​</a></h2>
 <p>Declare a typed reference and list it in <code>input_maps</code>. The bindings live in the
 asset. This example registers both a player map and a menu map; create both files
