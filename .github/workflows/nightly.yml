@@ -73,6 +73,10 @@ jobs:
       # The engine links libunwind.
       - if: runner.os == 'Linux'
         run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libunwind-dev
+      # Zig can't fetch FreeType from savannah.gnu.org.
+      - name: Seed FreeType
+        shell: bash
+        run: scripts/seed-freetype.sh
       # -Dcpu=baseline on x86_64: without it Zig builds for the runner's own CPU, and its SHA
       # extensions crash the editor with SIGILL on processors without them (an i7-8700, hashing in
       # Job.prepare). macOS keeps the native CPU, as SDL wants SDK paths for any non-native Mac.
